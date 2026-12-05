@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "miraiacademy-api"
+version = "0.1.0"
+description = "API REST de MiraiAcademy"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "pydantic-settings>=2.7,<3",
+  "email-validator>=2.2,<3",
+  "python-multipart>=0.0.20,<1",
+  "psycopg[binary,pool]>=3.2,<4",
+  "pymongo>=4.11,<5",
+  "neo4j>=5.26,<7",
+  "PyJWT>=2.10,<3",
+  "pwdlib[argon2]>=0.2,<1",
+  "anyio>=4.8,<5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

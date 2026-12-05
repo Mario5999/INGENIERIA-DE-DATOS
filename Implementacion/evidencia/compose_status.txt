@@ -1,0 +1,7 @@
+﻿Captured: 2026-12-04 21:36:26 -06:00
+Command: docker compose ps --all
+
+NAME                           IMAGE                     COMMAND                  SERVICE    CREATED             STATUS                       PORTS
+miraiacademy-phase3-mongo      mongo:8.0.38              "docker-entrypoint.s…"   mongo      About an hour ago   Up About an hour (healthy)   127.0.0.1:27018->27017/tcp
+miraiacademy-phase3-neo4j      neo4j:5.26.32-community   "tini -g -- /startup…"   neo4j      About an hour ago   Up 37 minutes (healthy)      127.0.0.1:7475->7474/tcp, 127.0.0.1:7688->7687/tcp
+miraiacademy-phase3-postgres   postgres:16.16            "docker-entrypoint.s…"   postgres   About an hour ago   Up About an hour (healthy)   127.0.0.1:5433->5432/tcp

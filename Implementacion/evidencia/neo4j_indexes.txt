@@ -1,0 +1,9 @@
+﻿Captured: 2026-12-04 21:36:26 -06:00
+Command: SHOW INDEXES for constraint-backed indexes
+
+name, state, labelsOrTypes, properties, owningConstraint
+"curso_id_unique", "ONLINE", ["Curso"], ["curso_id"], "curso_id_unique"
+"estudiante_usuario_id_unique", "ONLINE", ["Estudiante"], ["usuario_id"], "estudiante_usuario_id_unique"
+"profesor_usuario_id_unique", "ONLINE", ["Profesor"], ["usuario_id"], "profesor_usuario_id_unique"
+"tema_id_unique", "ONLINE", ["Tema"], ["tema_id"], "tema_id_unique"
+"tema_slug_unique", "ONLINE", ["Tema"], ["slug"], "tema_slug_unique"

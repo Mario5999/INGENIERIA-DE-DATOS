@@ -1,0 +1,9 @@
+﻿Captured: 2026-12-04 21:36:26 -06:00
+Command: SHOW CONSTRAINTS
+
+name, type, entityType, labelsOrTypes, properties
+"curso_id_unique", "UNIQUENESS", "NODE", ["Curso"], ["curso_id"]
+"estudiante_usuario_id_unique", "UNIQUENESS", "NODE", ["Estudiante"], ["usuario_id"]
+"profesor_usuario_id_unique", "UNIQUENESS", "NODE", ["Profesor"], ["usuario_id"]
+"tema_id_unique", "UNIQUENESS", "NODE", ["Tema"], ["tema_id"]
+"tema_slug_unique", "UNIQUENESS", "NODE", ["Tema"], ["slug"]

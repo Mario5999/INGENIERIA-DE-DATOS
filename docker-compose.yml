@@ -1,0 +1,73 @@
+name: miraiacademy-phase3
+
+services:
+  postgres:
+    image: postgres:16.16
+    container_name: miraiacademy-phase3-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${MIRAI_POSTGRES_DB:?Set MIRAI_POSTGRES_DB}
+      POSTGRES_USER: ${MIRAI_POSTGRES_USER:?Set MIRAI_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${MIRAI_POSTGRES_PASSWORD:?Set MIRAI_POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - miraiacademy_postgres_data:/var/lib/postgresql/data
+      - ./Implementacion/postgresql/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mongo:
+    image: mongo:8.0.38
+    container_name: miraiacademy-phase3-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: miraiacademy
+      MONGO_INITDB_ROOT_USERNAME: ${MIRAI_MONGO_ROOT_USERNAME:?Set MIRAI_MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MIRAI_MONGO_ROOT_PASSWORD:?Set MIRAI_MONGO_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - miraiacademy_mongo_data:/data/db
+      - ./Implementacion/mongodb/001_collections.js:/docker-entrypoint-initdb.d/001_collections.js:ro
+      - ./Implementacion/evidencia/mongodb_check.js:/scripts/mongodb_check.js:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mongosh --quiet --username "$${MONGO_INITDB_ROOT_USERNAME}"
+          --password "$${MONGO_INITDB_ROOT_PASSWORD}"
+          --authenticationDatabase admin
+          --eval 'quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)'
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  neo4j:
+    image: neo4j:5.26.32-community
+    container_name: miraiacademy-phase3-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${MIRAI_NEO4J_PASSWORD:?Set MIRAI_NEO4J_PASSWORD}
+      MIRAI_NEO4J_PASSWORD: ${MIRAI_NEO4J_PASSWORD:?Set MIRAI_NEO4J_PASSWORD}
+    ports:
+      - "127.0.0.1:7475:7474"
+      - "127.0.0.1:7688:7687"
+    volumes:
+      - miraiacademy_neo4j_data:/data
+      - ./Implementacion/neo4j/001_constraints.cypher:/scripts/001_constraints.cypher:ro
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${MIRAI_NEO4J_PASSWORD}\" 'RETURN 1' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+
+volumes:
+  miraiacademy_postgres_data:
+  miraiacademy_mongo_data:
+  miraiacademy_neo4j_data:

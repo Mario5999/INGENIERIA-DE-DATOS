@@ -1,0 +1,88 @@
+Ensayo browser MiraiAcademy — 2026-12-05T05:04:42.571Z
+Duración automatizada: 26.8 s (el guion hablado debe ensayarse por separado).
+Administrador creó Tema oficial
+Administrador configuró PRERREQUISITO_DE
+Administrador asignó DOMINA_TEMA
+Administrador desactivó y reactivó cuenta demo
+Profesor creo y publico un curso desde el formulario visual
+Profesor subió PDF mediante formulario del navegador
+Profesor creó y publicó Actividad desde la interfaz
+Profesor calificó equipo y ajustó nota individual
+Profesor abrió el panel de red de colaboración de Neo4j
+Estudiante descargó PDF real con HTTP 200
+Estudiante envió entrega grupal eligiendo coautores
+La entrega recién enviada apareció como relación COLABORO_CON en la red del profesor
+Vistas: {
+  "adminDesktop": {
+    "innerWidth": 1440,
+    "innerHeight": 1000,
+    "scrollWidth": 1425,
+    "bodyWidth": 1425,
+    "bodyHeight": 2575,
+    "title": "Hola, smoke-admin-ec9aa5"
+  },
+  "adminMobile": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "scrollWidth": 390,
+    "bodyWidth": 390,
+    "bodyHeight": 3611,
+    "title": "Hola, smoke-admin-ec9aa5"
+  },
+  "teacherDesktop": {
+    "innerWidth": 1440,
+    "innerHeight": 1000,
+    "scrollWidth": 1440,
+    "bodyWidth": 1440,
+    "bodyHeight": 930,
+    "title": "Hola, smoke-profesor-ec9aa5"
+  },
+  "teacherNetwork": {
+    "innerWidth": 1440,
+    "innerHeight": 1000,
+    "scrollWidth": 1425,
+    "bodyWidth": 1425,
+    "bodyHeight": 1981,
+    "title": "Hola, smoke-profesor-ec9aa5"
+  },
+  "teacherNetworkDetail": {
+    "innerWidth": 1440,
+    "innerHeight": 1000,
+    "scrollWidth": 1425,
+    "bodyWidth": 1425,
+    "bodyHeight": 1981,
+    "title": "Hola, smoke-profesor-ec9aa5"
+  },
+  "teacherMobile": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "scrollWidth": 390,
+    "bodyWidth": 390,
+    "bodyHeight": 2543,
+    "title": "Hola, smoke-profesor-ec9aa5"
+  },
+  "studentDesktop": {
+    "innerWidth": 1440,
+    "innerHeight": 1000,
+    "scrollWidth": 1440,
+    "bodyWidth": 1440,
+    "bodyHeight": 741,
+    "title": "Hola, smoke-bruno-ec9aa5"
+  },
+  "studentMobile": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "scrollWidth": 390,
+    "bodyWidth": 390,
+    "bodyHeight": 887,
+    "title": "Hola, smoke-bruno-ec9aa5"
+  },
+  "teacherFinalNetwork": {
+    "innerWidth": 1440,
+    "innerHeight": 1000,
+    "scrollWidth": 1425,
+    "bodyWidth": 1425,
+    "bodyHeight": 2237,
+    "title": "Hola, smoke-profesor-ec9aa5"
+  }
+}

@@ -1,0 +1,16 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f2c"><title>MiraiAcademy</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">Mirai<span>Academy</span></a><div id="session"></div></header>
+  <main class="shell">
+    <section id="welcome" class="hero"><div><p class="eyebrow">APRENDER · COMPARTIR · CRECER</p><h1>Tu siguiente idea<br>empieza aquí.</h1><p>Una experiencia académica conectada: cursos en PostgreSQL, recursos en MongoDB y conocimiento en Neo4j.</p></div><div class="auth-card"><h2>Inicia sesión</h2><form id="login-form"><label>Correo<input name="correo" type="email" required autocomplete="email"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><button class="primary">Entrar</button></form><details><summary>Crear cuenta de estudiante</summary><form id="register-form"><label>Nombre<input name="nombre" required></label><label>Apellido<input name="apellido" required></label><label>Correo<input name="correo" type="email" required></label><label>Contraseña<input name="password" type="password" minlength="10" required></label><button class="secondary">Registrarme</button></form></details></div></section>
+    <section id="workspace" hidden><div class="welcome-row"><div><p class="eyebrow" id="role-label"></p><h1 id="heading">Panel</h1></div><button id="logout" class="quiet">Cerrar sesión</button></div><div id="notice" role="status"></div><nav id="tabs" class="tabs"></nav><div id="panel"></div></section>
+  </main>
+  <footer>MiraiAcademy <span>·</span> Proyecto de bases de datos en la nube</footer>
+  <script src="/ui/app.js" defer></script>
+</body></html>

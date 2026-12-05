@@ -1,0 +1,5 @@
+PASS frontend servido en / y /ui/app.js
+PASS API de estudiante GET /estudiantes/me/cursos
+PASS /health con tres motores
+PASS cursos de estudiante: 1
+

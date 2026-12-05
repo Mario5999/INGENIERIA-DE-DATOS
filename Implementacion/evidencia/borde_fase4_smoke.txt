@@ -1,0 +1,4 @@
+Validacion de borde Fase 4: 2026-12-04T22:11:50-06:00
+PASS permisos negativos: estudiante no crea cursos ni califica; profesor ajeno no califica (403).
+PASS fecha limite vencida: la API rechaza la entrega con HTTP 422.
+PASS compensacion Mongo simulado: archivo escrito antes del fallo fue eliminado del disco.

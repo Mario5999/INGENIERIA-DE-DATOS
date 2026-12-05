@@ -1,0 +1,7 @@
+Validacion segundo incremento — 2026-12-04T21:40:16-06:00 — run 2f2ba247102a
+PASS archivo PDF: whitelist, metadata Mongo, persistencia y descarga autorizada.
+PASS rechazo de extension no permitida, MIME/contenido discordante y archivo >10 MB.
+PASS detalle de actividad persistido en Mongo y límite de ponderación 100% aplicado en PostgreSQL.
+PASS entrega grupal, reintento idempotente COLABORO_CON (contador=1), nota comun y ajuste individual.
+PASS consulta de red del curso/estudiante en Neo4j y metadata de calificación reflejada en Mongo.
+PASS intereses, especialidad docente, prerrequisito sin ciclos y recomendaciones por interes/prerrequisito.

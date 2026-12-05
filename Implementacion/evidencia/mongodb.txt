@@ -1,0 +1,453 @@
+﻿Captured: 2026-12-04 21:36:26 -06:00
+Command: db.getCollectionInfos() for project collections
+
+{
+  name: 'entregas',
+  validationLevel: 'strict',
+  validationAction: 'error',
+  validator: {
+    '$jsonSchema': {
+      bsonType: 'object',
+      required: [
+        'actividad_id',
+        'curso_id',
+        'coautores',
+        'entregado_en',
+        'archivos',
+        'estado_grafo',
+        'version'
+      ],
+      properties: {
+        _id: {
+          bsonType: 'objectId'
+        },
+        actividad_id: {
+          bsonType: 'string',
+          pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+        },
+        curso_id: {
+          bsonType: 'string',
+          pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+        },
+        coautores: {
+          bsonType: 'array',
+          minItems: 1,
+          uniqueItems: true,
+          items: {
+            bsonType: 'string',
+            pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+          }
+        },
+        entregado_en: {
+          bsonType: 'date'
+        },
+        contenido: {
+          bsonType: [
+            'string',
+            'object',
+            'null'
+          ]
+        },
+        archivos: {
+          bsonType: 'array',
+          items: {
+            bsonType: 'object',
+            required: [
+              'nombre_original',
+              'ruta_relativa',
+              'mime_type',
+              'peso_bytes'
+            ],
+            properties: {
+              nombre_original: {
+                bsonType: 'string'
+              },
+              ruta_relativa: {
+                bsonType: 'string',
+                pattern: '^/uploads/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/(materiales|entregas)/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}_[A-Za-z0-9][A-Za-z0-9._-]{0,119}\\.(pdf|docx|pptx|txt|md|zip|png|jpg)$'
+              },
+              mime_type: {
+                enum: [
+                  'application/pdf',
+                  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                  'text/plain',
+                  'text/markdown',
+                  'application/zip',
+                  'image/png',
+                  'image/jpeg'
+                ]
+              },
+              peso_bytes: {
+                bsonType: [
+                  'int',
+                  'long'
+                ],
+                minimum: 0,
+                maximum: 10000000
+              }
+            }
+          }
+        },
+        retroalimentacion: {
+          bsonType: 'array',
+          items: {
+            bsonType: 'object',
+            required: [
+              'autor_usuario_id',
+              'comentario',
+              'fecha'
+            ],
+            properties: {
+              autor_usuario_id: {
+                bsonType: 'string',
+                pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+              },
+              comentario: {
+                bsonType: 'string'
+              },
+              fecha: {
+                bsonType: 'date'
+              }
+            }
+          }
+        },
+        estado_grafo: {
+          bsonType: 'object',
+          required: [
+            'estado',
+            'intentos',
+            'actualizado_en'
+          ],
+          properties: {
+            estado: {
+              enum: [
+                'pendiente',
+                'sincronizado',
+                'error'
+              ]
+            },
+            intentos: {
+              bsonType: [
+                'int',
+                'long'
+              ],
+              minimum: 0
+            },
+            actualizado_en: {
+              bsonType: 'date'
+            },
+            ultimo_error: {
+              bsonType: [
+                'string',
+                'null'
+              ]
+            },
+            version_proyectada: {
+              bsonType: [
+                'int',
+                'long',
+                'null'
+              ]
+            }
+          }
+        },
+        calificaciones: {
+          bsonType: [
+            'object',
+            'null'
+          ],
+          properties: {
+            actividad_id: {
+              bsonType: 'string',
+              pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+            },
+            notas: {
+              bsonType: 'array',
+              items: {
+                bsonType: 'object',
+                required: [
+                  'estudiante_id',
+                  'nota',
+                  'evaluado_en'
+                ],
+                properties: {
+                  estudiante_id: {
+                    bsonType: 'string',
+                    pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+                  },
+                  nota: {
+                    bsonType: [
+                      'int',
+                      'long',
+                      'double',
+                      'decimal'
+                    ],
+                    minimum: 0,
+                    maximum: 10
+                  },
+                  observaciones: {
+                    bsonType: [
+                      'string',
+                      'null'
+                    ]
+                  },
+                  evaluado_en: {
+                    bsonType: 'string'
+                  }
+                }
+              }
+            },
+            actualizado_en: {
+              bsonType: 'string'
+            }
+          }
+        },
+        version: {
+          bsonType: [
+            'int',
+            'long'
+          ],
+          minimum: 1
+        }
+      }
+    }
+  }
+}
+{
+  name: 'actividades',
+  validationLevel: 'strict',
+  validationAction: 'error',
+  validator: {
+    '$jsonSchema': {
+      bsonType: 'object',
+      required: [
+        '_id',
+        'instrucciones',
+        'recursos',
+        'rubrica',
+        'actualizado_en',
+        'version'
+      ],
+      properties: {
+        _id: {
+          bsonType: 'string',
+          pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+        },
+        instrucciones: {
+          bsonType: 'string'
+        },
+        recursos: {
+          bsonType: 'array',
+          items: {
+            bsonType: 'object',
+            required: [
+              'titulo',
+              'tipo',
+              'referencia'
+            ],
+            properties: {
+              titulo: {
+                bsonType: 'string'
+              },
+              tipo: {
+                enum: [
+                  'archivo',
+                  'enlace'
+                ]
+              },
+              referencia: {
+                bsonType: 'string'
+              }
+            }
+          }
+        },
+        rubrica: {
+          bsonType: 'array',
+          items: {
+            bsonType: 'object',
+            required: [
+              'criterio',
+              'maximo'
+            ],
+            properties: {
+              criterio: {
+                bsonType: 'string'
+              },
+              descripcion: {
+                bsonType: [
+                  'string',
+                  'null'
+                ]
+              },
+              maximo: {
+                bsonType: [
+                  'int',
+                  'long',
+                  'double',
+                  'decimal'
+                ],
+                minimum: 0
+              }
+            }
+          }
+        },
+        actualizado_en: {
+          bsonType: 'date'
+        },
+        version: {
+          bsonType: [
+            'int',
+            'long'
+          ],
+          minimum: 1
+        }
+      }
+    }
+  }
+}
+{
+  name: 'materiales',
+  validationLevel: 'strict',
+  validationAction: 'error',
+  validator: {
+    '$jsonSchema': {
+      bsonType: 'object',
+      required: [
+        'curso_id',
+        'creado_por_usuario_id',
+        'titulo',
+        'tipo',
+        'creado_en',
+        'estado'
+      ],
+      properties: {
+        _id: {
+          bsonType: 'objectId'
+        },
+        curso_id: {
+          bsonType: 'string',
+          pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+        },
+        creado_por_usuario_id: {
+          bsonType: 'string',
+          pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+        },
+        titulo: {
+          bsonType: 'string',
+          minLength: 1,
+          maxLength: 200
+        },
+        descripcion: {
+          bsonType: [
+            'string',
+            'null'
+          ]
+        },
+        tipo: {
+          enum: [
+            'archivo',
+            'enlace'
+          ]
+        },
+        archivo: {
+          bsonType: [
+            'object',
+            'null'
+          ],
+          required: [
+            'nombre_original',
+            'ruta_relativa',
+            'mime_type',
+            'peso_bytes'
+          ],
+          properties: {
+            nombre_original: {
+              bsonType: 'string'
+            },
+            ruta_relativa: {
+              bsonType: 'string',
+              pattern: '^/uploads/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/(materiales|entregas)/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}_[A-Za-z0-9][A-Za-z0-9._-]{0,119}\\.(pdf|docx|pptx|txt|md|zip|png|jpg)$'
+            },
+            mime_type: {
+              enum: [
+                'application/pdf',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                'text/plain',
+                'text/markdown',
+                'application/zip',
+                'image/png',
+                'image/jpeg'
+              ]
+            },
+            peso_bytes: {
+              bsonType: [
+                'int',
+                'long'
+              ],
+              minimum: 0,
+              maximum: 10000000
+            }
+          }
+        },
+        url: {
+          bsonType: [
+            'string',
+            'null'
+          ]
+        },
+        creado_en: {
+          bsonType: 'date'
+        },
+        estado: {
+          enum: [
+            'activo',
+            'archivado'
+          ]
+        }
+      },
+      oneOf: [
+        {
+          required: [
+            'archivo',
+            'url'
+          ],
+          properties: {
+            tipo: {
+              enum: [
+                'archivo'
+              ]
+            },
+            archivo: {
+              bsonType: 'object'
+            },
+            url: {
+              bsonType: 'null'
+            }
+          }
+        },
+        {
+          required: [
+            'archivo',
+            'url'
+          ],
+          properties: {
+            tipo: {
+              enum: [
+                'enlace'
+              ]
+            },
+            archivo: {
+              bsonType: 'null'
+            },
+            url: {
+              bsonType: 'string',
+              minLength: 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

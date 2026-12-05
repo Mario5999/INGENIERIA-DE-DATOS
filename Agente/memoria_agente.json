@@ -1,0 +1,198 @@
+{
+  "idioma_preferido": "español",
+  "modo_de_trabajo": {
+    "ritmo": "paso a paso, confirmar cada etapa antes de avanzar",
+    "entorno": "trabajar localmente dentro de las carpetas del usuario",
+    "memoria": "guardar preferencias y acuerdos del trabajo en este archivo; el usuario pidió mantenerla actualizada durante el proyecto",
+    "contexto": "guardar requisitos, decisiones y avances del proyecto en Contexto/contexto del proyecto.md; el usuario pidió mantenerlo actualizado durante el proyecto",
+    "cuidado": "no inventar detalles del proyecto; distinguir lo confirmado de lo pendiente"
+  },
+  "proyecto": {
+    "tema": "MiraiAcademy: plataforma de gestión académica y aprendizaje colaborativo",
+    "guia": "Guia_Proyecto_Final_Bases_Datos.pdf",
+    "estado": "guía y brief revisados; el profesor indicó incluir Tema en Neo4j y login en la base relacional"
+  },
+  "respuesta_preliminar": {
+    "archivo": "Agente/respuesta_preliminar_para_MIRA.md",
+    "estado": "propuestas del asistente basadas en el brief; no son decisiones aprobadas por el usuario"
+  },
+  "validacion_y_plan": {
+    "archivo": "Contexto/plan_trabajo_miraiacademy.md",
+    "estado": "validación de propuesta y borradores frente a la guía; no hay código de aplicación que validar"
+  },
+  "requisitos_nuevos_confirmados": [
+    "Neo4j debe incluir el nodo Tema; sus relaciones aún deben definirse.",
+    "El login debe gestionarse en la base relacional; cuentas, perfiles y permisos aún deben definirse."
+  ],
+  "siguiente_paso": "Cronometrar dos ensayos; preparar entorno demo limpio deliberadamente (down -v solo si se acepta perder vol?menes) y seed una vez.",
+  "seguimiento_actual": {
+    "fase": "Fases 0?7 completadas; preparaci?n de defensa",
+    "estado": "Fase 5 aprobada y cerrada formalmente por el profesor. Fases 6 y 7 completadas conforme al plan: evidencia integral, medici?n local exploratoria y documentaci?n/runbook de despliegue local. No se afirma producci?n p?blica.",
+    "borrador": "Contexto/modelo_conceptual_miraiacademy.md",
+    "diseno_fase_2": "Contexto/diseno_logico_fase2_miraiacademy.md",
+    "preguntas_enviadas": [
+      "Prioridad de 2–4 flujos del MVP",
+      "Acción y evidencia que definen colaboración",
+      "Fuentes oficiales y relaciones proyectadas en Neo4j",
+      "Significado de Tema y sus conexiones",
+      "Tipos de cuenta, creación de cuentas y roles",
+      "Almacenamiento de archivos y metadatos",
+      "Preferencia entre PostgreSQL y MySQL",
+      "Escenario integrado para la demostración"
+    ],
+    "decisiones_fase_1_confirmadas": [
+      "SQL es maestro del catálogo Tema y asociación Curso_Tema; Neo4j proyecta TRATA_SOBRE con IDs SQL.",
+      "La relación profesor-tema en Neo4j se llama únicamente DOMINA_TEMA.",
+      "MongoDB guarda la entrega y coautores (usuario_id SQL); esa evidencia proyecta COLABORO_CON a Neo4j.",
+      "Calificaciones oficiales permanecen en SQL.",
+      "Proyecciones idempotentes con MERGE/IDs de origen; estado o cola durable permite reintento y reconciliación ante fallos parciales."
+    ],
+    "preguntas_fase_2_enviadas": [
+      "Seleccionar motor relacional — resuelta: PostgreSQL 15 o 16",
+      "Confirmar actividades en MVP — resuelta: tareas/proyectos entregables",
+      "Definir extremos de PRERREQUISITO_DE — resuelta: Tema a Tema"
+    ],
+    "pendientes_operativos_fase_3": [
+      "Definir cardinalidad docente-curso y campos finales de perfiles.",
+      "Confirmar volumen persistente y backups de /uploads.",
+      "Establecer limites/alertas para reintentos agotados."
+    ],
+    "decisiones_calificacion": "Una fila PostgreSQL por estudiante y actividad con UNIQUE(estudiante_id, actividad_id); nota com?n por defecto dentro de una transaccion; ajuste individual permitido. Umbral aprobatorio oficial: 7.00 via NOTA_MINIMA_APROBATORIA.",
+    "artefactos_fase_3": "Implementacion/postgresql/001_schema.sql; Implementacion/mongodb/001_collections.js; Implementacion/neo4j/001_constraints.cypher",
+    "plan_fase_4": "Contexto/plan_fase4_api_integracion.md",
+    "entorno_local": "docker-compose.yml; Docker Compose v2.40.3; servicios saludables en puertos 5433, 27018, 7475, 7688.",
+    "evidencia_fase_3": "Implementacion/evidencia/postgresql.txt; mongodb.txt; neo4j_constraints.txt; neo4j_indexes.txt; compose_status.txt",
+    "decisiones_fase_4": [
+      "FastAPI/Python REST seleccionado.",
+      "NOTA_MINIMA_APROBATORIA=7.00.",
+      "Usar Psycopg 3 async, PyMongo Async y el driver neo4j AsyncGraphDatabase; no usar Motor porque está deprecado desde 2026-05-14.",
+      "Autenticaci?n JWT Bearer HS256 con expiraci?n 120 minutos; hashing Argon2 (pwdlib); autorregistro solo estudiante y guards por rol."
+    ],
+    "definiciones_operativas_fase_3": [
+      "Usuario activo/inactivo con baja lógica; curso borrador/publicado/archivado; inscripción activa/completada/baja.",
+      "Solo docente asignado edita materiales, crea actividades y califica; administrador tiene gestión global.",
+      "Nota NUMERIC(4,2) de 0 a 10; umbral 6 o 7 configurable. Ponderación NUMERIC(5,2) de 0 a 100 con suma validada en API.",
+      "Máximo 10 MB decimales (10,000,000 bytes), extensiones PDF/DOCX/PPTX/TXT/MD/ZIP/PNG/JPG, ruta /uploads con UUID y nombre saneado.",
+      "Outbox PostgreSQL: intento inmediato MERGE; worker de la API cada 30 segundos; entregas conservan estado Mongo para reintentos."
+    ],
+    "regla": "Registrar cada respuesta como decisión confirmada o pendiente, actualizar el contexto del proyecto y no convertir recomendaciones en acuerdos sin confirmación.",
+    "decision_pendiente_fase_4": null,
+    "artefactos_scaffold_fase_4": [
+      "backend/pyproject.toml",
+      "backend/app/core/config.py",
+      "backend/app/core/security.py",
+      "backend/app/dependencies/auth.py",
+      "backend/app/routers/auth.py",
+      "backend/app/routers/academic.py",
+      "backend/app/services/outbox.py",
+      "backend/app/main.py",
+      "backend/README.md"
+    ],
+    "decision_sesion_fase_4": "JWT Bearer HS256; expiraci?n configurable JWT_EXPIRATION_MINUTES=120.",
+    "pendientes_fase_4": [
+      "Revisar visualmente la interfaz por los tres roles y completar recorrido de demo.",
+      "Confirmar configuracion de despliegue/backups para uploads."
+    ],
+    "validacion_fase4": "Aprobada en ejecucion el 2026-12-04. SelectorEventLoop para Psycopg Windows; max_transaction_retry_time Neo4j=2s; fallo parcial respondio HTTP 200 y convergi? a procesado.",
+    "artefactos_validacion_fase4": [
+      "Implementacion/evidencia/validar_fase4.py",
+      "Implementacion/evidencia/fase4_smoke.txt"
+    ],
+    "validacion_incremento2": "Aprobada en ejecuci?n el 2026-12-04 con smoke integral contra PostgreSQL, MongoDB y Neo4j; incluye reintento idempotente COLABORO_CON con contador=1, calificaci?n com?n y ajuste individual.",
+    "evidencia_incremento2": [
+      "Implementacion/evidencia/validar_incremento2.py",
+      "Implementacion/evidencia/incremento2_smoke.txt"
+    ],
+    "plan_fase_5": "Contexto/plan_fase5_interfaz_demo.md",
+    "validacion_borde_fase4": "Aprobada el 2026-12-04: permisos no autorizados=403, fecha vencida=422 y compensacion archivo/Mongo sin archivo huerfano.",
+    "artefactos_fase_5": [
+      "frontend/index.html",
+      "frontend/styles.css",
+      "frontend/app.js",
+      "Implementacion/evidencia/seed_demo.py",
+      "Implementacion/evidencia/demo_access.local.txt (ignorado por Git)",
+      "Implementacion/evidencia/validar_borde_fase4.py",
+      "Implementacion/evidencia/borde_fase4_smoke.txt",
+      "Implementacion/evidencia/fase5_api_smoke.txt",
+      "Contexto/plan_fase5_interfaz_demo.md"
+    ],
+    "siguiente_paso": "Preparaci?n de defensa: ensayar dos veces y, si se acepta descartar los datos locales, crear entorno de demo limpio y ejecutar seed_demo.py una vez.",
+    "validacion_fase5": "2026-12-04: recorrido UI de 26.8 s automatizados; flujo completo Admin/Profesor/Estudiante; 1440 px y 390 px sin overflow m?vil; nueva entrega visible en red COLABORO_CON. El tiempo oral queda pendiente.",
+    "evidencia_fase5": [
+      "Implementacion/evidencia/validar_ui_browser.mjs",
+      "Implementacion/evidencia/fase5_browser_smoke.txt",
+      "Implementacion/evidencia/fase5_capturas/",
+      "Contexto/plan_fase5_interfaz_demo.md"
+    ],
+    "aprobacion_cierre": "2026-12-04: aprobaci?n formal de Fase 5 y cierre del desarrollo t?cnico por el profesor.",
+    "respuestas_defensa": {
+      "fuentes": "PostgreSQL para identidad y datos acad?micos/transaccionales; MongoDB para materiales y entregas variables; Neo4j como autoridad de relaciones de afinidad/red y proyecci?n de entidades.",
+      "fallo_parcial": "Outbox PostgreSQL transaccional para cambios SQL; estado durable en documentos Mongo para reintento de proyecciones de entregas. No hay transacci?n distribuida Mongo-PostgreSQL.",
+      "idempotencia": "MERGE con IDs estables y entrega_id como evidencia, evitando duplicar relaciones o contadores.",
+      "calificaciones": "Una fila ?nica por estudiante/actividad; transacci?n PostgreSQL aplica nota com?n y admite ajuste individual."
+    },
+    "nota_limpieza_demo": "docker compose down -v destruye vol?menes. Recomendado ?nicamente al preparar defensa, si se acepta descartar datos; no ejecutado.",
+    "validacion_fase6": "20 llamadas secuenciales por endpoint a /health/ready, /cursos y /catalogo/temas: HTTP 200; p50 32.83 ms, 20.72 ms y 18.89 ms. Evidencia: Implementacion/evidencia/fase6_integral.txt. Readiness PostgreSQL/MongoDB/Neo4j ok; no es prueba concurrente/SLA.",
+    "artefactos_fase6": [
+      "Implementacion/evidencia/fase6_integral.txt",
+      "Implementacion/evidencia/fase4_smoke.txt",
+      "Implementacion/evidencia/incremento2_smoke.txt",
+      "Implementacion/evidencia/borde_fase4_smoke.txt",
+      "Implementacion/evidencia/fase5_browser_smoke.txt"
+    ],
+    "validacion_fase7": "README ra?z y manual Implementacion/README.md documentan configuraci?n local, arranque, seed, operaci?n, validadores, l?mites y demo. capturar_fase3.ps1 prefiere Implementacion/.env. El cliente Docker de esta sesi?n neg? acceso al daemon; Compose no se volvi? a desplegar desde cero.",
+    "artefactos_fase7": [
+      "README.md",
+      "Implementacion/README.md",
+      "Implementacion/evidencia/capturar_fase3.ps1",
+      "Contexto/plan_trabajo_miraiacademy.md"
+    ],
+    "limites_despliegue": "API local en host, bases en Compose, uploads en disco host. Para despliegue p?blico faltan TLS, gesti?n de secretos, backups/restauraci?n probados, alertas y prueba de carga. No se ejecut? down -v."
+  },
+  "lineamientos_fase_0_recibidos": {
+    "fuente": "Texto compartido por el usuario como respuesta del profesor al cuestionario de MIRA",
+    "mvp_orden": [
+      "Autenticación y gestión básica de cursos con asignación de temas",
+      "Inscripciones",
+      "Gestión de materiales y entregas",
+      "Consulta de colaboraciones y recomendaciones"
+    ],
+    "colaboracion": {
+      "explicita": "Coautoría de dos o más estudiantes en una entrega/proyecto",
+      "implicita": "Afinidad por cursos compartidos o temas de interés",
+      "evidencia": "MongoDB conserva la entrega y los coautores con usuario_id de SQL; la evidencia origina COLABORO_CON en Neo4j mediante sincronización idempotente y durable"
+    },
+    "fuentes": {
+      "relacional_maestra": [
+        "usuarios",
+        "roles",
+        "cursos",
+        "inscripciones",
+        "asignaciones de profesores",
+        "calificaciones"
+      ],
+      "neo4j_autoridad": [
+        "INTERESADO_EN",
+        "DOMINA_TEMA",
+        "COLABORO_CON",
+        "PRERREQUISITO_DE"
+      ],
+      "neo4j_proyeccion": [
+        "nodos Estudiante, Profesor y Curso para consultas de red"
+      ]
+    },
+    "tema": [
+      "Curso-TRATA_SOBRE-Tema",
+      "Estudiante-INTERESADO_EN-Tema",
+      "Profesor-DOMINA_TEMA-Tema"
+    ],
+    "cuentas": "Roles Estudiante, Profesor y Administrador; estudiantes pueden autorregistrarse; cuentas de profesor y administrador las crea un administrador o se precargan; una cuenta tiene un rol.",
+    "archivos": "Almacenamiento local en carpeta del servidor API para binarios y MongoDB para metadatos y referencia; GridFS no recomendado salvo experiencia previa del equipo.",
+    "motor_relacional": "PostgreSQL versión 15 o 16 seleccionado oficialmente por el profesor.",
+    "demo": "Profesor crea curso asociado a Grafos y publica guía; estudiantes interesados reciben recomendación, se inscriben y consultan la guía; presentan coautoría y se refleja COLABORO_CON; profesor consulta la red.",
+    "pendientes_de_modelado": [
+      "Precisar manejo del almacenamiento local según el entorno final de despliegue."
+    ]
+  },
+  "estado_proyecto": "Fases 0?7 completadas seg?n el plan; aprobaci?n formal del profesor registrada para Fase 5/desarrollo t?cnico. Preparaci?n de defensa pendiente."
+}

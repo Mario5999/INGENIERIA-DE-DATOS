@@ -1,0 +1,7 @@
+Implementacion/.env
+backend/.venv/
+uploads/
+__pycache__/
+*.py[cod]
+
+Implementacion/evidencia/demo_access.local.txt
