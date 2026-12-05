@@ -147,7 +147,16 @@
       "Implementacion/evidencia/capturar_fase3.ps1",
       "Contexto/plan_trabajo_miraiacademy.md"
     ],
-    "limites_despliegue": "API local en host, bases en Compose, uploads en disco host. Para despliegue p?blico faltan TLS, gesti?n de secretos, backups/restauraci?n probados, alertas y prueba de carga. No se ejecut? down -v."
+    "limites_despliegue": "API local en host, bases en Compose, uploads en disco host. Para despliegue p?blico faltan TLS, gesti?n de secretos, backups/restauraci?n probados, alertas y prueba de carga. No se ejecut? down -v.",
+    "entrega_pdf_final": {
+      "archivo": "Entregables/Informe_Final_MiraiAcademy.pdf",
+      "paginas": 23,
+      "contenido": "Informe consolidado de propuesta, modelos, arquitectura, implementaci?n, API, UI, pruebas, operaci?n y defensa conforme a la gu?a institucional.",
+      "fuente_html": "Entregables/informe_final_miraiacademy.html",
+      "generador": "Entregables/generar_pdf_final.py"
+    },
+    "portada_pdf": "El PDF PORTADA PARA FOMATOS DE CLAUDE (6).pdf dej? de estar disponible en la ruta suministrada al generar el documento; se reconstruy? una portada equivalente con los datos extra?dos (nombre, matr?cula, asignatura, grupo, programa, fecha y lugar). Si se restaura el original en su ruta, el generador lo prioriza autom?ticamente.",
+    "revision_pdf": "PDF combinado e inspeccionado con 23 p?ginas: portada m?s 22 p?ginas del informe; capturas incluidas; metadatos PDF configurados."
   },
   "lineamientos_fase_0_recibidos": {
     "fuente": "Texto compartido por el usuario como respuesta del profesor al cuestionario de MIRA",
@@ -194,5 +203,5 @@
       "Precisar manejo del almacenamiento local según el entorno final de despliegue."
     ]
   },
-  "estado_proyecto": "Fases 0?7 completadas seg?n el plan; aprobaci?n formal del profesor registrada para Fase 5/desarrollo t?cnico. Preparaci?n de defensa pendiente."
+  "estado_proyecto": "Fases 0?7 completadas; informe PDF final generado. Preparaci?n de defensa pendiente."
 }

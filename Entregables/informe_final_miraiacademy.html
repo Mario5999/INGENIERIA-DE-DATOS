@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirai Academy — Proyecto final de bases de datos</title>
+<style>
+@page { size: A4; margin: 17mm 16mm 19mm; @top-left { content: "MIRAI ACADEMY  /  INFORME FINAL"; color: #71817d; font: 8pt Arial; } @bottom-right { content: counter(page); color: #087e70; font: 9pt Arial; } }
+:root { --ink:#183b3a; --green:#078473; --mint:#eaf5f1; --line:#d5e3de; --soft:#f6f9f7; --muted:#526764; --gold:#b5893f; }
+* { box-sizing:border-box; }
+body { margin:0; color:#253c3a; font:10pt/1.52 "Segoe UI",Arial,sans-serif; }
+h1,h2,h3,h4 { color:var(--ink); line-height:1.2; break-after:avoid; }
+h1 { font-size:27pt; margin:0 0 13pt; letter-spacing:-.5pt; }
+h2 { font-size:18pt; margin:0 0 11pt; }
+h3 { font-size:12pt; margin:13pt 0 5pt; }
+h4 { font-size:10pt; margin:9pt 0 4pt; }
+p { margin:0 0 8pt; }
+ul,ol { margin:4pt 0 9pt 17pt; padding:0; }
+li { margin:0 0 3pt; }
+a { color:#087e70; text-decoration:none; }
+code,pre { font-family:Consolas,"Courier New",monospace; }
+code { color:#155e56; font-size:9pt; }
+pre { padding:9pt 11pt; background:#f0f5f2; border:1px solid var(--line); border-radius:6pt; white-space:pre-wrap; font-size:8pt; line-height:1.42; break-inside:avoid; }
+table { width:100%; border-collapse:collapse; margin:7pt 0 12pt; font-size:8.5pt; break-inside:auto; }
+thead { display:table-header-group; }
+tr { break-inside:avoid; }
+th { color:white; background:#176e62; text-align:left; font-weight:650; }
+th,td { padding:5.5pt 6pt; border:1px solid var(--line); vertical-align:top; }
+tbody tr:nth-child(even) { background:#f4f8f6; }
+figure { margin:8pt 0 12pt; break-inside:avoid; }
+figcaption { text-align:center; color:var(--muted); font-size:8pt; margin-top:4pt; }
+.section { break-before:page; }
+.no-break { break-inside:avoid; }
+.kicker { text-transform:uppercase; color:var(--green); font-size:8pt; font-weight:700; letter-spacing:1.5pt; margin-bottom:7pt; }
+.lead { color:#435c58; font-size:12pt; line-height:1.55; }
+.callout { background:var(--mint); border-left:4px solid var(--green); border-radius:0 6pt 6pt 0; padding:9pt 12pt; margin:9pt 0 12pt; }
+.warning { background:#fff7e8; border-left-color:var(--gold); }
+.small { font-size:8.5pt; color:var(--muted); }
+.pill { display:inline-block; padding:2pt 7pt; border-radius:10pt; background:#e2f2ec; color:#087262; font-size:8pt; font-weight:bold; }
+.cover-info { border-top:2px solid var(--green); padding-top:8pt; margin-top:15pt; }
+.toc li { padding:3pt 0; border-bottom:1px dotted var(--line); }
+.toc a { color:var(--ink); }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:8pt; margin:9pt 0; }
+.card { padding:9pt; background:var(--soft); border:1px solid var(--line); border-radius:7pt; }
+.card h3 { margin:0 0 5pt; color:var(--green); }
+.metric { font-size:19pt; color:var(--green); font-weight:700; }
+.screenshot { width:100%; max-height:215mm; object-fit:contain; border:1px solid var(--line); border-radius:4pt; }
+.screenshot.mobile { width:auto; max-height:205mm; max-width:100%; display:block; margin:0 auto; }
+.diagram { width:100%; height:auto; border:1px solid var(--line); border-radius:7pt; background:white; }
+.note { font-size:8pt; color:var(--muted); }
+.checklist li::marker { color:var(--green); }
+.ref { font-size:8.5pt; }
+.two-col { columns:2; column-gap:18pt; }
+.two-col > * { break-inside:avoid; }
+</style>
+</head>
+<body>
+
+<section id="resumen">
+<div class="kicker">Proyecto integrador · entrega final</div>
+<h1>Mirai Academy</h1>
+<p class="lead">Diseño, desarrollo e integración de una plataforma académica colaborativa respaldada por PostgreSQL, MongoDB y Neo4j.</p>
+<div class="cover-info">
+  <p><strong>Universidad Politécnica de Chiapas</strong></p>
+  <p>Materia: Base de datos en la nube · Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital</p>
+  <p>Informe que articula propuesta, modelado, arquitectura, implementación, API, aplicación, validación, documentación y demostración de Mirai Academy.</p>
+  <p><strong>Fecha de elaboración:</strong> 4 de diciembre de 2026</p>
+</div>
+<div class="callout"><strong>Estado:</strong> desarrollo técnico de Fases 0–7 completado conforme al plan. El profesor aprobó formalmente la Fase 5 y el cierre del desarrollo técnico; las Fases 6 y 7 quedan documentadas aquí con sus evidencias y límites.</div>
+<h2>Resumen ejecutivo</h2>
+<p>Mirai Academy es una aplicación web para administrar cursos y actividades, facilitar entregas de equipo y apoyar la exploración de afinidades académicas. Una API FastAPI es el único punto de acceso desde la interfaz. PostgreSQL conserva las entidades y transacciones académicas; MongoDB guarda materiales, metadatos y entregas con estructura variable; Neo4j consulta relaciones de conocimiento, prerrequisitos e interacción entre estudiantes.</p>
+<p>El proyecto integra registro e inicio de sesión con JWT, cursos, temas, inscripciones, carga/descarga de archivos, actividades, entregas grupales, calificaciones comunes e individuales, recomendaciones explicables y una red de colaboración. La consistencia eventual se trata con Outbox transaccional para eventos cuyo maestro es PostgreSQL y estado de sincronización durable en las entregas de MongoDB.</p>
+<div class="cards">
+ <div class="card"><div class="metric">3</div><strong>modelos integrados</strong><p class="small">Relacional, documental y grafo en una aplicación.</p></div>
+ <div class="card"><div class="metric">3</div><strong>roles</strong><p class="small">Estudiante, profesor y administrador.</p></div>
+ <div class="card"><div class="metric">7</div><strong>fases técnicas</strong><p class="small">Desde definición hasta validación y entrega.</p></div>
+</div>
+</section>
+
+<section class="section" id="contenido">
+<div class="kicker">Navegación</div><h2>Contenido</h2>
+<ol class="toc">
+<li><a href="#propuesta">Propuesta, problema y alcance</a></li>
+<li><a href="#requisitos">Actores, flujos y criterios de aceptación</a></li>
+<li><a href="#arquitectura">Arquitectura y selección tecnológica</a></li>
+<li><a href="#responsabilidades">Responsabilidades y fuentes de verdad</a></li>
+<li><a href="#modelo-conceptual">Modelo conceptual y reglas de dominio</a></li>
+<li><a href="#modelo-relacional">Modelo lógico relacional</a></li>
+<li><a href="#modelo-documental">Modelo documental y archivos</a></li>
+<li><a href="#modelo-grafo">Modelo de grafo y consultas</a></li>
+<li><a href="#fisico">Implementación física y reproducibilidad</a></li>
+<li><a href="#consistencia">Integración, Outbox y recuperación</a></li>
+<li><a href="#api">Backend y catálogo de API</a></li>
+<li><a href="#interfaz">Aplicación e integración visible</a></li>
+<li><a href="#pruebas">Pruebas, resultados y rendimiento</a></li>
+<li><a href="#instalacion">Instalación, configuración y ejecución</a></li>
+<li><a href="#seguridad">Seguridad, límites y operación</a></li>
+<li><a href="#demostracion">Guion de demostración y preguntas</a></li>
+<li><a href="#fases">Trazabilidad metodológica por fases</a></li>
+<li><a href="#referencias">Referencias y artefactos de entrega</a></li>
+</ol>
+<p class="small">La guía institucional organiza la entrega final en ocho componentes: propuesta, modelado, arquitectura, implementación de bases, consultas, backend/API, aplicación integrada, y pruebas/documentación/despliegue. Los capítulos siguientes siguen esa estructura y enlazan la evidencia técnica.</p>
+</section>
+
+<section class="section" id="propuesta">
+<div class="kicker">Entregable 1 · Propuesta</div><h2>1. Propuesta, problema y alcance</h2>
+<h3>Problema</h3>
+<p>En un entorno académico, administrar cursos, materiales, actividades y entregas grupales en herramientas desconectadas dificulta mantener la integridad de las inscripciones y calificaciones, organizar documentos heterogéneos y encontrar relaciones útiles entre temas, estudiantes y colaboraciones. Mirai Academy integra estas operaciones en una sola aplicación y asigna a cada modelo de datos una responsabilidad distinta.</p>
+<h3>Objetivo general</h3>
+<p>Diseñar e implementar una plataforma web académica que coordine datos relacionales, documentos variables y relaciones de grafo para gestionar cursos, recursos, entregas y recomendaciones, conservando trazabilidad y recuperación ante fallos parciales.</p>
+<h3>Objetivos específicos</h3>
+<ul><li>Proteger el acceso por rol y estado de cuenta.</li><li>Gestionar temas, cursos, docentes, inscripciones, actividades y notas con integridad transaccional.</li><li>Guardar documentos de materiales y entregas grupales con validadores y referencias estables.</li><li>Usar un grafo para intereses, especialidades, prerrequisitos, recomendaciones y colaboraciones.</li><li>Demostrar una operación integrada de extremo a extremo y documentar sus fallos recuperables.</li></ul>
+<h3>Alcance MVP</h3>
+<table><thead><tr><th>Incluido</th><th>Excluido o posterior</th></tr></thead><tbody>
+<tr><td>Autenticación; tres roles; temas; cursos; asignaciones docentes; inscripción; materiales; archivos hasta 10 MB; actividades tipo tarea/proyecto; entregas con coautores; calificación grupal e individual; interés y especialidad por tema; prerrequisitos; recomendaciones y red de colaboración.</td><td>Exámenes cronometrados autocorregibles, bancos de reactivos, microservicios, broker externo Kafka/RabbitMQ, despliegue público endurecido y almacenamiento administrado de objetos.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Valor de los tres modelos:</strong> al quitar PostgreSQL se pierde integridad académica y transacciones; al quitar MongoDB se pierde una persistencia adecuada para materiales/entregas variables; al quitar Neo4j se dificultan recomendaciones y consultas de red que dependen de conexiones explícitas.</div>
+</section>
+
+<section class="section" id="requisitos">
+<div class="kicker">Casos de uso</div><h2>2. Actores, flujos y criterios de aceptación</h2>
+<table><thead><tr><th>Actor</th><th>Necesidad/operación</th><th>Resultado verificable</th></tr></thead><tbody>
+<tr><td>Estudiante</td><td>Registrarse e iniciar sesión; explorar catálogo; seleccionar intereses; recibir recomendaciones; inscribirse; descargar materiales; entregar individualmente o con coautores inscritos.</td><td>JWT válido; cuenta activa; inscripción SQL; recomendación con motivo; descarga autorizada; documento de entrega Mongo y estado de sincronización.</td></tr>
+<tr><td>Profesor</td><td>Crear y publicar cursos; vincular temas; subir materiales; crear actividades; revisar entregas; calificar equipo y ajustar a una persona; consultar red.</td><td>Solo administra cursos asignados; ponderación total no mayor a 100%; notas oficiales por alumno; grafo muestra pares y contador.</td></tr>
+<tr><td>Administrador</td><td>Crear temas oficiales; asignar especialidades; mantener prerrequisitos sin ciclos; activar/desactivar cuentas.</td><td>Mutaciones protegidas por rol; temas SQL proyectados; relaciones de tema/prerrequisito en Neo4j; baja lógica conserva historial.</td></tr>
+</tbody></table>
+<h3>Flujo demostrativo integrado</h3>
+<ol><li>El estudiante guarda un interés en Neo4j.</li><li>La API combina el catálogo y estado SQL con relaciones de interés/prerrequisito para devolver un curso recomendado con explicación.</li><li>El estudiante formaliza la inscripción en PostgreSQL y la API proyecta `INSCRITO_EN`.</li><li>Consulta y descarga un material cuya metadata reside en MongoDB y el binario en `uploads/`.</li><li>El estudiante presenta una entrega con coautor; MongoDB conserva documento/evidencia y la sincronización crea `COLABORO_CON` en Neo4j.</li><li>El profesor aplica nota común en una transacción SQL, puede ajustar una nota individual y consulta la red.</li></ol>
+<h3>Reglas de aceptación</h3>
+<ul class="checklist"><li>Solo cuentas activas y con rol autorizado ejecutan cada operación.</li><li>Solo se inscribe a cursos publicados y la inscripción única se mantiene por par estudiante/curso.</li><li>El límite de archivo es 10,000,000 bytes con whitelist y comprobación de MIME/contenido.</li><li>La suma de ponderaciones activas del curso no supera 100.00.</li><li>Una entrega expirada se rechaza; un fallo de Mongo posterior a guardar archivo se compensa eliminando el archivo.</li><li>Las escrituras replicadas son idempotentes y observables; un fallo de Neo4j deja dato maestro recuperable.</li></ul>
+</section>
+
+<section class="section" id="arquitectura">
+<div class="kicker">Entregable 3 · Arquitectura</div><h2>3. Arquitectura y selección tecnológica</h2>
+<p>La interfaz web llama a FastAPI. La API valida, autoriza y coordina clientes asíncronos de PostgreSQL, MongoDB y Neo4j. El navegador no recibe credenciales de bases ni se conecta directamente a ellas.</p>
+<figure>
+<svg class="diagram" viewBox="0 0 900 430" role="img" aria-label="Arquitectura de Mirai Academy">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#078473"/></marker></defs>
+<rect x="26" y="145" width="190" height="120" rx="15" fill="#eaf5f1" stroke="#078473" stroke-width="2"/><text x="121" y="180" text-anchor="middle" font-size="19" font-weight="bold" fill="#183b3a">Frontend</text><text x="121" y="208" text-anchor="middle" font-size="14" fill="#425a56">HTML · CSS · JS</text><text x="121" y="232" text-anchor="middle" font-size="13" fill="#526764">JWT Bearer · paneles por rol</text>
+<rect x="340" y="118" width="230" height="175" rx="15" fill="#eaf5f1" stroke="#078473" stroke-width="2"/><text x="455" y="154" text-anchor="middle" font-size="20" font-weight="bold" fill="#183b3a">FastAPI</text><text x="455" y="182" text-anchor="middle" font-size="14" fill="#425a56">REST · Pydantic · guards</text><text x="455" y="209" text-anchor="middle" font-size="13" fill="#526764">servicios y drivers async</text><text x="455" y="238" text-anchor="middle" font-size="13" fill="#526764">Outbox + worker 30 s</text><text x="455" y="267" text-anchor="middle" font-size="12" fill="#526764">/health/ready · /docs</text>
+<rect x="681" y="27" width="190" height="100" rx="14" fill="#edf2ff" stroke="#526ba8" stroke-width="2"/><text x="776" y="61" text-anchor="middle" font-size="18" font-weight="bold" fill="#22365c">PostgreSQL 16</text><text x="776" y="87" text-anchor="middle" font-size="13" fill="#425a56">maestro académico</text><text x="776" y="108" text-anchor="middle" font-size="12" fill="#526764">ACID + Outbox JSONB</text>
+<rect x="681" y="164" width="190" height="100" rx="14" fill="#fff3e7" stroke="#be7c34" stroke-width="2"/><text x="776" y="198" text-anchor="middle" font-size="18" font-weight="bold" fill="#754311">MongoDB 8</text><text x="776" y="224" text-anchor="middle" font-size="13" fill="#425a56">materiales y entregas</text><text x="776" y="245" text-anchor="middle" font-size="12" fill="#526764">JSON Schema · BSON</text>
+<rect x="681" y="301" width="190" height="100" rx="14" fill="#f3ecfa" stroke="#8463a7" stroke-width="2"/><text x="776" y="335" text-anchor="middle" font-size="18" font-weight="bold" fill="#4d3568">Neo4j 5</text><text x="776" y="361" text-anchor="middle" font-size="13" fill="#425a56">red y recomendaciones</text><text x="776" y="382" text-anchor="middle" font-size="12" fill="#526764">Cypher · MERGE</text>
+<path d="M216 205 L340 205" stroke="#078473" stroke-width="3" marker-end="url(#arr)"/><text x="278" y="192" text-anchor="middle" font-size="12" fill="#526764">HTTPS local / REST</text>
+<path d="M570 156 C615 156 625 77 681 77" stroke="#078473" stroke-width="3" marker-end="url(#arr)"/><path d="M570 205 L681 205" stroke="#078473" stroke-width="3" marker-end="url(#arr)"/><path d="M570 254 C615 254 625 351 681 351" stroke="#078473" stroke-width="3" marker-end="url(#arr)"/>
+<text x="626" y="131" text-anchor="middle" font-size="11" fill="#526764">fuente maestra</text><text x="625" y="194" text-anchor="middle" font-size="11" fill="#526764">documentos</text><text x="625" y="293" text-anchor="middle" font-size="11" fill="#526764">proyecciones y red</text>
+<rect x="339" y="340" width="232" height="61" rx="12" fill="#f6f9f7" stroke="#b4c9c2"/><text x="455" y="366" text-anchor="middle" font-size="13" font-weight="bold" fill="#183b3a">Disco local: uploads/</text><text x="455" y="386" text-anchor="middle" font-size="11" fill="#526764">binarios; metadata en MongoDB</text><path d="M455 293 L455 340" stroke="#078473" stroke-width="2" marker-end="url(#arr)"/>
+</svg><figcaption>Figura 1. Arquitectura lógica; el API es el único acceso desde la interfaz a los motores.</figcaption>
+</figure>
+<table><thead><tr><th>Componente</th><th>Selección</th><th>Razón en el proyecto</th></tr></thead><tbody>
+<tr><td>API</td><td>Python 3.12+, FastAPI, Pydantic</td><td>Validación y OpenAPI/Swagger; un servicio integra los tres motores.</td></tr>
+<tr><td>Relacional</td><td>PostgreSQL 16.16</td><td>Transacciones, claves, checks, unicidad, JSONB para Outbox.</td></tr>
+<tr><td>Documental</td><td>MongoDB 8.0.38, PyMongo Async</td><td>Documentos BSON flexibles, validación JSON Schema e índices.</td></tr>
+<tr><td>Grafo</td><td>Neo4j 5.26.32 Community, driver Python</td><td>Relaciones y patrones de conexión consultados en Cypher.</td></tr>
+<tr><td>Frontend</td><td>HTML, CSS y JavaScript sin framework</td><td>Servido desde FastAPI, evita cadena de build para el MVP.</td></tr>
+<tr><td>Entorno local</td><td>Docker Compose para motores; API en host</td><td>Versiones fijadas y healthchecks; puertos enlazados a loopback.</td></tr>
+</tbody></table>
+</section>
+
+<section class="section" id="responsabilidades">
+<div class="kicker">Fuentes de verdad</div><h2>4. Responsabilidades y propiedad de datos</h2>
+<table><thead><tr><th>Dominio/dato</th><th>Maestro</th><th>Proyección/consumidor</th><th>Motivo</th></tr></thead><tbody>
+<tr><td>Usuarios, roles, estados, perfiles</td><td>PostgreSQL</td><td>Nodos Estudiante/Profesor en Neo4j para relaciones</td><td>Unicidad, autenticación y autorización transaccional.</td></tr>
+<tr><td>Curso, docentes, temas, inscripción</td><td>PostgreSQL</td><td>Curso/Tema y relaciones `TRATA_SOBRE`, `INSCRITO_EN` en Neo4j</td><td>El estado académico y matrícula requieren integridad SQL; el grafo sirve análisis.</td></tr>
+<tr><td>Actividad académica mínima y calificaciones</td><td>PostgreSQL</td><td>Detalle flexible de actividad y espejo de calificaciones en Mongo</td><td>La calificación oficial se mantiene por alumno y actividad.</td></tr>
+<tr><td>Instrucciones, recursos, rúbricas</td><td>MongoDB</td><td>Actividad SQL aporta identidad y vínculo de curso</td><td>Campos anidados y variables de una tarea/proyecto.</td></tr>
+<tr><td>Materiales y referencias</td><td>MongoDB para metadatos; archivo binario bajo API</td><td>Ruta relativa `/uploads/...`</td><td>Metadata consultable separada del binario.</td></tr>
+<tr><td>Entrega y coautores</td><td>MongoDB</td><td>Neo4j guarda relación `COLABORO_CON` con evidencia por entrega</td><td>El documento es evidencia maestra; el grafo habilita consulta de red.</td></tr>
+<tr><td>Intereses, especialidades y prerrequisitos</td><td>Neo4j</td><td>Consultas de recomendación y administración</td><td>Son relaciones explícitas cuyo valor depende de conexiones y recorridos.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Regla de consistencia:</strong> no se crea una FK entre SQL y un documento Mongo. Las bases comparten UUID de origen; el `entrega_id` ObjectId hexadecimal funciona como referencia lógica en PostgreSQL.</div>
+</section>
+
+<section class="section" id="modelo-conceptual">
+<div class="kicker">Entregable 2 · Modelado</div><h2>5. Modelo conceptual y reglas del dominio</h2>
+<p>Los conceptos comunes son Cuenta/Rol, Estudiante, Profesor, Tema, Curso, Inscripción, Actividad, Material, Entrega, Coautoría, Calificación y Recomendación. Cada cuenta tiene un rol en el MVP; estudiante puede autorregistrarse, mientras profesor y administrador son precargados o creados por administrador.</p>
+<figure>
+<svg class="diagram" viewBox="0 0 900 360" role="img" aria-label="Relaciones conceptuales principales">
+<defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#078473"/></marker></defs>
+<g font-family="Arial" text-anchor="middle"><rect x="28" y="40" width="150" height="58" rx="10" fill="#edf2ff" stroke="#526ba8"/><text x="103" y="75" font-size="16" fill="#183b3a">Estudiante</text><rect x="27" y="253" width="150" height="58" rx="10" fill="#edf2ff" stroke="#526ba8"/><text x="102" y="288" font-size="16" fill="#183b3a">Profesor</text><rect x="253" y="137" width="150" height="58" rx="10" fill="#edf2ff" stroke="#526ba8"/><text x="328" y="172" font-size="16" fill="#183b3a">Curso</text><rect x="495" y="41" width="150" height="58" rx="10" fill="#f3ecfa" stroke="#8463a7"/><text x="570" y="76" font-size="16" fill="#183b3a">Tema</text><rect x="495" y="253" width="150" height="58" rx="10" fill="#edf2ff" stroke="#526ba8"/><text x="570" y="288" font-size="16" fill="#183b3a">Actividad</text><rect x="735" y="137" width="140" height="58" rx="10" fill="#fff3e7" stroke="#be7c34"/><text x="805" y="172" font-size="16" fill="#183b3a">Entrega</text>
+<path d="M178 69 Q220 67 253 146" fill="none" stroke="#078473" stroke-width="2" marker-end="url(#arr2)"/><text x="213" y="91" font-size="12" fill="#526764">se inscribe (SQL)</text>
+<path d="M178 280 Q220 270 253 183" fill="none" stroke="#078473" stroke-width="2" marker-end="url(#arr2)"/><text x="210" y="245" font-size="12" fill="#526764">imparte (SQL)</text>
+<path d="M403 151 Q446 117 495 75" fill="none" stroke="#078473" stroke-width="2" marker-end="url(#arr2)"/><text x="446" y="101" font-size="12" fill="#526764">trata sobre</text>
+<path d="M570 99 L570 253" stroke="#8463a7" stroke-width="2" marker-end="url(#arr2)"/><text x="615" y="181" font-size="12" fill="#526764">interés / prerrequisito</text>
+<path d="M403 180 Q450 232 495 280" fill="none" stroke="#078473" stroke-width="2" marker-end="url(#arr2)"/><text x="447" y="243" font-size="12" fill="#526764">contiene</text>
+<path d="M645 280 Q693 241 735 182" fill="none" stroke="#078473" stroke-width="2" marker-end="url(#arr2)"/><text x="696" y="244" font-size="12" fill="#526764">recibe</text>
+<path d="M178 71 C568 5 736 65 735 137" fill="none" stroke="#be7c34" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr2)"/><text x="421" y="31" font-size="12" fill="#8b5d2d">coautoría documentada → colaboración grafo</text></g>
+</svg><figcaption>Figura 2. Entidades de dominio y relaciones principales; colores señalan persistencia maestra o documental/grafo.</figcaption>
+</figure>
+<table><thead><tr><th>Regla</th><th>Implementación</th></tr></thead><tbody>
+<tr><td>Un usuario está activo o inactivo.</td><td>Baja lógica en PostgreSQL; endpoints protegidos validan estado.</td></tr>
+<tr><td>Un curso está en borrador, publicado o archivado.</td><td>Solo curso publicado aparece para inscripción; docente asignado gestiona curso.</td></tr>
+<tr><td>Inscripción activa, completada o baja; estudiante/curso único.</td><td>Restricción única en PostgreSQL y estados controlados.</td></tr>
+<tr><td>Nota entre 0 y 10; aprobación mínima 7.00.</td><td>`NUMERIC(4,2)` más `CHECK`; umbral configurable en API.</td></tr>
+<tr><td>Ponderación por actividad de 0 a 100; suma activa no mayor a 100.</td><td>`NUMERIC(5,2)`; suma validada al publicar/cerrar esquema.</td></tr>
+<tr><td>Entrega vencida se rechaza; coautores deben estar activos e inscritos.</td><td>Validación de API contra SQL antes de persistir el documento.</td></tr>
+<tr><td>`PRERREQUISITO_DE` es dirigido Tema→Tema y no forma ciclos.</td><td>Validación de camino en API antes de cambiar las relaciones.</td></tr>
+</tbody></table>
+</section>
+
+<section class="section" id="modelo-relacional">
+<div class="kicker">PostgreSQL · esquema lógico</div><h2>6. Modelo lógico relacional</h2>
+<p>PostgreSQL es fuente de identidad, permisos y hechos académicos transaccionales. Las claves UUID que se replican se crean en la API y se conservan en MongoDB/Neo4j; las claves internas pequeñas se reservan para rol, inscripción y calificación cuando aplica.</p>
+<table><thead><tr><th>Tabla</th><th>Clave/relación</th><th>Responsabilidad y restricciones clave</th></tr></thead><tbody>
+<tr><td><code>rol</code></td><td>PK `rol_id`; `nombre` UNIQUE</td><td>Estudiante, Profesor, Administrador.</td></tr>
+<tr><td><code>usuario</code></td><td>PK UUID; FK a rol</td><td>Correo único case-insensitive, hash Argon2, estado activo/inactivo.</td></tr>
+<tr><td><code>estudiante</code>, <code>profesor</code></td><td>PK/FK `usuario_id`</td><td>Perfil de rol vinculado a usuario.</td></tr>
+<tr><td><code>tema</code></td><td>PK UUID; slug UNIQUE</td><td>Catálogo maestro de temas y descripción.</td></tr>
+<tr><td><code>curso</code></td><td>PK UUID; slug UNIQUE; FK creador</td><td>Curso y estado borrador/publicado/archivado.</td></tr>
+<tr><td><code>profesor_curso</code></td><td>PK compuesta profesor/curso</td><td>Asignaciones de docentes con FK.</td></tr>
+<tr><td><code>curso_tema</code></td><td>PK compuesta curso/tema</td><td>Vínculo maestro curso-tema.</td></tr>
+<tr><td><code>inscripcion</code></td><td>PK identity; UNIQUE estudiante/curso</td><td>Estado y fechas de matrícula; FKs de alumno y curso.</td></tr>
+<tr><td><code>actividad</code></td><td>PK UUID; FK curso/creador</td><td>Fecha, ponderación, estado; estado del detalle Mongo para sincronización.</td></tr>
+<tr><td><code>calificacion</code></td><td>PK identity; UNIQUE estudiante/actividad</td><td>Nota/check 0–10, evaluador, fecha y referencia lógica de entrega ObjectId.</td></tr>
+<tr><td><code>outbox_evento</code></td><td>PK UUID; índice parcial para pendientes</td><td>Tipo, entidad, payload JSONB, estado, intentos, siguiente intento, lease/error.</td></tr>
+</tbody></table>
+<h3>Cardinalidades principales</h3>
+<ul><li>Rol 1:N Usuario; Usuario 1:0..1 perfil estudiante o profesor.</li><li>Profesor N:M Curso mediante `profesor_curso`.</li><li>Curso N:M Tema mediante `curso_tema`.</li><li>Estudiante N:M Curso mediante `inscripcion`, con un solo registro por pareja.</li><li>Curso 1:N Actividad; Estudiante N:M Actividad mediante `calificacion`, con una fila por alumno/actividad.</li></ul>
+<pre>nota NUMERIC(4,2) CHECK (nota &gt;= 0 AND nota &lt;= 10)
+UNIQUE (estudiante_id, actividad_id)
+ponderacion NUMERIC(5,2) CHECK (ponderacion BETWEEN 0 AND 100)
+-- entrega_id se valida como ObjectId hexadecimal; no hay FK entre motores.</pre>
+</section>
+
+<section class="section" id="modelo-documental">
+<div class="kicker">MongoDB · documentos y binarios</div><h2>7. Modelo documental y archivos</h2>
+<p>MongoDB almacena estructura flexible que acompaña a una entidad SQL o a un recurso. `001_collections.js` establece validación estricta mediante `$jsonSchema`, enums, patrones de UUID/ruta, `oneOf` para material archivo/enlace e índices operativos.</p>
+<table><thead><tr><th>Colección</th><th>Contenido</th><th>Índices/documentación</th></tr></thead><tbody>
+<tr><td><code>materiales</code></td><td>Curso, autor, título, tipo, descripción, fecha/estado; exactamente archivo con metadata o enlace.</td><td>curso/estado/fecha; MIME permitido, ObjectId y ruta relativa saneada.</td></tr>
+<tr><td><code>actividades</code></td><td>Documento identificado por UUID SQL; instrucciones, recursos, rúbrica, fecha de actualización y versión.</td><td>Índice de fecha de actualización; se escribe por evento Outbox SQL.</td></tr>
+<tr><td><code>entregas</code></td><td>ObjectId; actividad/curso SQL; arreglo único de coautores UUID; contenido, fecha, archivos y estado de grafo/versionado.</td><td>Actividad/fecha, coautores y estado/fecha de sincronización.</td></tr>
+</tbody></table>
+<h3>Documento de entrega (forma resumida)</h3>
+<pre>{
+  "_id": "ObjectId",
+  "actividad_id": "UUID de PostgreSQL",
+  "curso_id": "UUID de PostgreSQL",
+  "coautores": ["UUID estudiante A", "UUID estudiante B"],
+  "entregado_en": "BSON Date",
+  "contenido": "texto o estructura variable",
+  "archivos": [{"ruta_relativa": "/uploads/...", "mime_type": "application/pdf", "peso_bytes": 1234}],
+  "estado_grafo": {"estado": "pendiente|sincronizado|error", "intentos": 0, "version_proyectada": null},
+  "version": 1
+}</pre>
+<h3>Almacenamiento de archivos</h3>
+<p>La API aplica whitelist `.pdf`, `.docx`, `.pptx`, `.txt`, `.md`, `.zip`, `.png` y `.jpg`; máximo 10,000,000 bytes; extensión, MIME, contenido, nombre y autorización se validan. El binario queda bajo:</p>
+<pre>/uploads/{curso_id}/{tipo_recurso}/{uuid_archivo}_{nombre_sanitizado}</pre>
+<p>MongoDB registra ruta relativa, `mime_type`, `peso_bytes` y `nombre_original`. Si falla Mongo después de escribir el archivo, la API elimina el archivo para evitar huérfanos. Para producción no se ha definido almacenamiento de objetos ni backup restaurable de `uploads/`.</p>
+</section>
+
+<section class="section" id="modelo-grafo">
+<div class="kicker">Neo4j · relaciones</div><h2>8. Modelo de grafo y consultas</h2>
+<p>Los nodos usan IDs SQL estables para Estudiante, Profesor, Curso y Tema. Neo4j proyecta entidades académicas para navegación; las relaciones de afinidad, dominio, prerrequisito y colaboración se consultan de forma natural en el grafo.</p>
+<table><thead><tr><th>Relación</th><th>Dirección/propiedades</th><th>Fuente o uso</th></tr></thead><tbody>
+<tr><td><code>(Curso)-[:TRATA_SOBRE]-&gt;(Tema)</code></td><td>dirigida</td><td>Curso_Tema SQL proyectada al crear/actualizar curso.</td></tr>
+<tr><td><code>(Estudiante)-[:INSCRITO_EN]-&gt;(Curso)</code></td><td>dirigida</td><td>Inscripción SQL proyectada para análisis de cursos compartidos.</td></tr>
+<tr><td><code>(Estudiante)-[:INTERESADO_EN]-&gt;(Tema)</code></td><td>dirigida</td><td>Preferencia maestra en Neo4j; sustenta recomendación.</td></tr>
+<tr><td><code>(Profesor)-[:DOMINA_TEMA]-&gt;(Tema)</code></td><td>dirigida</td><td>Especialidad mantenida en grafo.</td></tr>
+<tr><td><code>(Tema)-[:PRERREQUISITO_DE]-&gt;(Tema)</code></td><td>dirigida, de tema requerido al tema avanzado</td><td>Prerrequisito oficial; API evita ciclos.</td></tr>
+<tr><td><code>(Estudiante)-[:COLABORO_CON]-(Estudiante)</code></td><td>no dirigida; contador y conjunto de `entrega_ids`</td><td>Coautoría validada/persistida en documento MongoDB.</td></tr>
+</tbody></table>
+<h3>Constraints y consultas representativas</h3>
+<p>`001_constraints.cypher` define unicidad para `Estudiante.usuario_id`, `Profesor.usuario_id`, `Curso.curso_id`, `Tema.tema_id` y `Tema.slug`. La API usa `MERGE` por esos identificadores.</p>
+<pre>// Recomendación: temas coincidentes o prerrequisito previamente cubierto
+MATCH (s:Estudiante {usuario_id:$student_id})-[:INTERESADO_EN]-&gt;(interest:Tema)
+MATCH (c:Curso {curso_id:$candidate_id})-[:TRATA_SOBRE]-&gt;(topic:Tema)
+RETURN c, collect(DISTINCT topic.tema_id) AS temas_coincidentes;
+
+// Red de colaboración con número de entregas compartidas
+MATCH (a:Estudiante)-[r:COLABORO_CON]-(b:Estudiante)
+WHERE a.usuario_id &lt; b.usuario_id
+RETURN a.usuario_id, b.usuario_id, coalesce(r.veces_colaborado,0);</pre>
+<p class="small">La consulta implementada de recomendaciones también compara los candidatos con temas cubiertos por cursos completados en PostgreSQL y devuelve un motivo (`intereses` o `prerrequisitos_cubiertos`).</p>
+</section>
+
+<section class="section" id="fisico">
+<div class="kicker">Entregable 4 · Persistencia</div><h2>9. Implementación física y reproducibilidad</h2>
+<table><thead><tr><th>Artefacto</th><th>Función</th><th>Evidencia</th></tr></thead><tbody>
+<tr><td>`Implementacion/postgresql/001_schema.sql`</td><td>Roles, usuarios/perfiles, temas, cursos, asignaciones, inscripciones, actividades, calificaciones y Outbox.</td><td>`evidencia/postgresql.txt`; constraints `CHECK`, índices y unique.</td></tr>
+<tr><td>`Implementacion/mongodb/001_collections.js`</td><td>Validadores estrictos y creación/actualización repetible de colecciones e índices.</td><td>`evidencia/mongodb.txt` y `mongodb_check.js`.</td></tr>
+<tr><td>`Implementacion/neo4j/001_constraints.cypher`</td><td>Restricciones de unicidad para nodos por ID maestro y slug.</td><td>`evidencia/neo4j_constraints.txt`, `neo4j_indexes.txt`.</td></tr>
+<tr><td>`docker-compose.yml`</td><td>Versiones fijadas, healthchecks, puertos loopback y volúmenes locales de motores.</td><td>`evidencia/compose_status.txt` de inicialización anterior.</td></tr>
+<tr><td>`Implementacion/evidencia/seed_demo.py`</td><td>Crea datos demostrativos en los tres motores, sin borrar estado existente.</td><td>Credenciales locales excluidas del material Git.</td></tr>
+</tbody></table>
+<p>El script `capturar_fase3.ps1` aplica constraints Neo4j y vuelve a registrar estado físico. El manual aclara que el inicializador SQL/Mongo se ejecuta al crear volúmenes vacíos y que `down -v` elimina datos. La verificación de arranque limpio debe realizarse en el entorno de presentación tras aceptar el borrado de los datos anteriores.</p>
+</section>
+
+<section class="section" id="consistencia">
+<div class="kicker">Integración políglota</div><h2>10. Consistencia, Outbox y recuperación</h2>
+<h3>Escrituras maestras SQL → Neo4j</h3>
+<ol><li>La API modifica el dato maestro y agrega evento `outbox_evento` con payload JSONB en la misma transacción PostgreSQL.</li><li>Después del commit intenta la proyección de manera inmediata con `MERGE`.</li><li>Si Neo4j falla, PostgreSQL conserva evento `pendiente`; la solicitud principal puede completar sin perder el dato maestro.</li><li>Un worker de la misma API revisa pendientes cada 30 segundos, aplica reintentos con retroceso y marca el evento procesado.</li></ol>
+<h3>Entrega MongoDB → Neo4j</h3>
+<ol><li>MongoDB persiste entrega, coautores, versión y `estado_grafo=pendiente`.</li><li>La API intenta proyectar; el par de IDs se normaliza, `MERGE` crea/encuentra relación y `entrega_id` se registra como evidencia.</li><li>Reintentar la misma entrega no debe duplicar arista ni aumentar dos veces el contador.</li><li>El worker actualiza estado/versión del documento; un reintento vuelve a leer la versión vigente.</li></ol>
+<div class="callout warning"><strong>Límite distribuido:</strong> no existe transacción atómica entre PostgreSQL y MongoDB. El Outbox SQL es atómico con escrituras SQL; la entrega Mongo utiliza su estado durable propio. La reconciliación e idempotencia absorben los fallos parciales.</div>
+<h3>Prueba de fallo parcial documentada</h3>
+<p>Con Neo4j detenido se inscribió un estudiante: API respondió HTTP 200 y la inscripción quedó en PostgreSQL con evento pendiente. Tras reanudar Neo4j, el worker convirtió el estado a procesado y creó `INSCRITO_EN`. La evidencia es `Implementacion/evidencia/fase4_smoke.txt`.</p>
+</section>
+
+<section class="section" id="api">
+<div class="kicker">Entregable 6 · API REST</div><h2>11. Backend y catálogo de operaciones</h2>
+<p>FastAPI agrupa identidad, catálogo académico, recursos, entregas y analítica. Los endpoints protegidos usan JWT Bearer y guards por rol; SQL vuelve a validar rol, estado y asignación docente. Swagger/OpenAPI está disponible en `/docs`.</p>
+<table><thead><tr><th>Área</th><th>Operaciones representativas</th><th>Rol/datos</th></tr></thead><tbody>
+<tr><td>Salud</td><td><code>GET /health/live</code>; <code>GET /health/ready</code></td><td>Readiness PostgreSQL, MongoDB, Neo4j.</td></tr>
+<tr><td>Identidad</td><td><code>POST /auth/registro</code>; <code>POST /auth/login</code>; <code>GET /auth/me</code></td><td>Registro únicamente estudiante; Argon2; JWT HS256, expiración 120 min.</td></tr>
+<tr><td>Temas/cursos</td><td><code>POST/GET /temas</code>; <code>GET /catalogo/temas</code>; <code>POST /cursos</code>; <code>POST /cursos/{id}/publicar</code>; <code>GET /cursos</code></td><td>Temas admin; cursos profesor asignado; catálogo público de publicados.</td></tr>
+<tr><td>Inscripción</td><td><code>POST /cursos/{id}/inscribir</code>; <code>GET /estudiantes/me/cursos</code></td><td>Estudiante activo; SQL maestro y proyección Outbox.</td></tr>
+<tr><td>Material/actividad</td><td><code>POST /cursos/{id}/materiales</code>; <code>GET /cursos/{id}/materiales</code>; <code>GET .../{id}/descargar</code>; <code>POST /cursos/{id}/actividades</code>; <code>POST /actividades/{id}/publicar</code></td><td>Profesor asignado; upload y detalle flexible.</td></tr>
+<tr><td>Entrega/nota</td><td><code>POST /actividades/{id}/entregas</code>; <code>GET /cursos/{id}/entregas</code>; <code>POST /entregas/{id}/calificar</code>; <code>PATCH /entregas/{id}/calificaciones/{student_id}</code></td><td>Coautores activos/inscritos; nota común e individual.</td></tr>
+<tr><td>Grafo/recomendación</td><td><code>PUT /estudiantes/me/intereses</code>; <code>PUT /profesores/{id}/temas</code>; <code>PUT /temas/{id}/prerrequisitos</code>; <code>GET /recomendaciones/cursos</code>; <code>GET /cursos/{id}/colaboraciones</code></td><td>Relaciones Neo4j, ciclos rechazados, recomendación con motivo.</td></tr>
+<tr><td>Administración</td><td><code>GET /admin/usuarios</code>; <code>PATCH /admin/usuarios/{id}/estado</code></td><td>Visibilidad y gestión de estado de cuentas.</td></tr>
+</tbody></table>
+<h3>Manejo de respuestas</h3>
+<p>Errores de permiso son `403`; entrega fuera de fecha se verifica como `422`; curso/estado incompatibles usa conflicto cuando corresponde; fallos de dependencia y validación se devuelven con códigos HTTP y detalle sin exponer secretos. El frontend nunca conecta directamente a los motores.</p>
+</section>
+
+<section class="section" id="interfaz">
+<div class="kicker">Entregable 7 · Aplicación</div><h2>12. Interfaz e integración visible</h2>
+<p>La aplicación sirve HTML, CSS y JavaScript desde FastAPI. Las insignias en la interfaz nombran la fuente de cada sección: PostgreSQL para catálogo/inscripciones/notas; MongoDB para metadatos/materiales/entregas; Neo4j para recomendaciones y red. Los paneles cambian por rol.</p>
+<h3>Vista estudiante: recomendación explicable en móvil</h3>
+<figure><img class="screenshot mobile" src="../Implementacion/evidencia/fase5_capturas/estudiante-recomendaciones-390.png" alt="Recomendaciones de cursos en móvil con explicación de tema de interés"><figcaption>Figura 3. Vista móvil de recomendaciones; explica el tema coincidente y presenta fuente Neo4j.</figcaption></figure>
+<h3>Vista administrador: catálogo y navegación responsive</h3>
+<figure><img class="screenshot mobile" src="../Implementacion/evidencia/fase5_capturas/administrador-temas-390.png" alt="Vista móvil del administrador en catálogo de temas"><figcaption>Figura 4. Administración de temas en viewport de 390 px.</figcaption></figure>
+<h3>Vista profesor: evidencia de colaboración</h3>
+<figure><img class="screenshot" src="../Implementacion/evidencia/fase5_capturas/profesor-red-detalle-1440.png" alt="Vista de entregas grupales y tabla de red de colaboración"><figcaption>Figura 5. Entregas del equipo y red `COLABORO_CON`; se muestran nombres y número de entregas compartidas.</figcaption></figure>
+<p>En la prueba del navegador, el estudiante seleccionó coautor, envió la entrega y luego el profesor vio la nueva colaboración. Los anchos medidos fueron 1440 px en escritorio y 390 px en móvil; en las tres vistas móviles el documento tuvo `scrollWidth=390`.</p>
+</section>
+
+<section class="section" id="pruebas">
+<div class="kicker">Entregable 8 · Validación</div><h2>13. Pruebas y resultados</h2>
+<table><thead><tr><th>Prueba</th><th>Resultado</th><th>Evidencia</th></tr></thead><tbody>
+<tr><td>Conectividad/readiness</td><td>PostgreSQL, MongoDB y Neo4j `ok` en API.</td><td>`fase4_smoke.txt`; `/health/ready` en Fase 6.</td></tr>
+<tr><td>Auth, roles, curso, tema, inscripción y Outbox</td><td>JWT y flujo válido pasaron; curso/tema e inscripción se proyectaron.</td><td>`validar_fase4.py`, `fase4_smoke.txt`.</td></tr>
+<tr><td>Fallo parcial de Neo4j</td><td>HTTP 200 y evento pendiente; worker recuperó relación al volver Neo4j.</td><td>`fase4_smoke.txt`.</td></tr>
+<tr><td>Archivo/material</td><td>PDF aceptado/descargado; extensión, MIME discordante y >10 MB rechazados.</td><td>`incremento2_smoke.txt`.</td></tr>
+<tr><td>Actividad/ponderación</td><td>Detalle Mongo sincronizado; suma mayor a 100% rechazada.</td><td>`incremento2_smoke.txt`.</td></tr>
+<tr><td>Entrega colaborativa</td><td>Coautores validados; `MERGE` idempotente; contador no se infló al reprocesar.</td><td>`incremento2_smoke.txt`.</td></tr>
+<tr><td>Calificaciones</td><td>Nota común y ajuste individual reflejados en filas SQL separadas.</td><td>`incremento2_smoke.txt`.</td></tr>
+<tr><td>Negativos/permisos</td><td>Permisos indebidos `403`; fecha expirada `422`.</td><td>`borde_fase4_smoke.txt`.</td></tr>
+<tr><td>Compensación de archivos</td><td>Al simular fallo Mongo, archivo físico huérfano eliminado.</td><td>`borde_fase4_smoke.txt`.</td></tr>
+<tr><td>Interfaz extremo a extremo</td><td>Tres roles; recomendación, inscripción, descarga 200, entrega y red visible; móvil sin overflow.</td><td>`fase5_browser_smoke.txt`, capturas.</td></tr>
+</tbody></table>
+<h3>Medición exploratoria (Fase 6)</h3>
+<table><thead><tr><th>Endpoint</th><th>Solicitudes</th><th>Promedio</th><th>p50</th><th>p95</th><th>Máximo</th></tr></thead><tbody>
+<tr><td><code>GET /health/ready</code></td><td>20</td><td>48.05 ms</td><td>32.83 ms</td><td>128.68 ms</td><td>207.94 ms</td></tr>
+<tr><td><code>GET /cursos</code></td><td>20</td><td>22.23 ms</td><td>20.72 ms</td><td>26.25 ms</td><td>35.73 ms</td></tr>
+<tr><td><code>GET /catalogo/temas</code></td><td>20</td><td>22.02 ms</td><td>18.89 ms</td><td>26.17 ms</td><td>62.40 ms</td></tr>
+</tbody></table>
+<p class="small">Prueba secuencial, máquina local, datos/cachés calientes, sin concurrencia ni criterio SLA. Las métricas describen este ensayo y no deben presentarse como capacidad de producción.</p>
+<div class="callout warning"><strong>Alcance de la comprobación actual:</strong> al consolidar Fase 6, Docker Engine negó permiso al cliente para consultar `docker compose ps`. La API sí respondió readiness con los tres motores `ok`. La evidencia de inicialización Compose/constraints capturada previamente permanece en `Implementacion/evidencia/`; no se limpió ni desplegó un entorno desde cero en esta última sesión.</div>
+</section>
+
+<section class="section" id="instalacion">
+<div class="kicker">Instalación y operación</div><h2>14. Configuración, instalación y ejecución</h2>
+<p>Procedimiento reproducible para Windows/PowerShell desde la raíz del proyecto. La carpeta `.env` y el archivo de acceso demo son locales y no deben compartirse.</p>
+<ol>
+<li>Copiar el ejemplo: <code>Copy-Item Implementacion/.env.example Implementacion/.env</code>. En otro equipo, sustituir credenciales locales y el secreto JWT por valores seguros.</li>
+<li>Iniciar Docker Desktop y ejecutar: <code>docker compose --env-file Implementacion/.env up -d --wait --wait-timeout 240</code>.</li>
+<li>Ejecutar captura/verificación física: <code>./Implementacion/evidencia/capturar_fase3.ps1</code>.</li>
+<li>Instalar API: <code>python -m venv backend/.venv</code>, luego <code>backend/.venv/Scripts/python.exe -m pip install -e ./backend</code>.</li>
+<li>Iniciar API: <code>backend/.venv/Scripts/python.exe backend/run.py</code>. En Windows se selecciona `SelectorEventLoop` para Psycopg.</li>
+<li>En otra terminal, cargar una vez el demo: <code>backend/.venv/Scripts/python.exe Implementacion/evidencia/seed_demo.py</code>.</li>
+<li>Abrir <code>http://127.0.0.1:8000/</code>; verificar <code>/health/ready</code> y usar <code>/docs</code> para el contrato.</li>
+</ol>
+<table><thead><tr><th>Servicio</th><th>Puerto local</th><th>Persistencia</th></tr></thead><tbody><tr><td>PostgreSQL 16</td><td>5433</td><td>Volumen Compose</td></tr><tr><td>MongoDB 8</td><td>27018</td><td>Volumen Compose</td></tr><tr><td>Neo4j Browser / Bolt</td><td>7475 / 7688</td><td>Volumen Compose</td></tr><tr><td>FastAPI</td><td>8000</td><td>Proceso host, loopback</td></tr><tr><td>Archivos</td><td>carpeta local `uploads/`</td><td>Host; respaldo externo no configurado</td></tr></tbody></table>
+<p>Para detener contenedores sin borrar los datos: <code>docker compose --env-file Implementacion/.env down</code>. La opción <code>down -v</code> elimina volúmenes y solo se debe usar para una demo limpia cuando se acepte descartar los datos actuales; después se ejecuta el seed una vez.</p>
+</section>
+
+<section class="section" id="seguridad">
+<div class="kicker">Riesgos y límites</div><h2>15. Seguridad, operación y limitaciones</h2>
+<h3>Controles implementados</h3>
+<ul><li>JWT Bearer HS256 con expiración configurable (120 minutos por configuración de demo); contraseña hasheada con Argon2.</li><li>Guardias por rol y revisión de estado de cuenta desde SQL en cada solicitud autorizada.</li><li>Profesor solo actúa en curso asignado; administrador gestiona globalmente cuentas/temas.</li><li>Consultas SQL parametrizadas; validación Pydantic y constraints en bases.</li><li>Whitelist de archivos, inspección de MIME/contenido, tope de bytes, nombre saneado y autorización de descarga.</li><li>Puertos Compose enlazados a loopback; `.env` y `demo_access.local.txt` excluidos de Git.</li></ul>
+<h3>Limitaciones aceptadas del MVP</h3>
+<ul><li>No hay transacción distribuida; la consistencia es eventual, con estado/outbox e idempotencia.</li><li>El entorno es local de evaluación, no una instalación pública con TLS o gestión de secretos.</li><li>`uploads/` vive en disco del host; faltan política operativa de backup/restauración y servicio persistente de archivos.</li><li>No se ejecutó prueba de carga concurrente. Las mediciones son secuenciales y exploratorias.</li><li>Los scripts de seed y smoke son aditivos. La base local de ensayos puede contener registros de prueba repetidos.</li><li>Faltan alertas y política de reintentos agotados para un servicio público.</li></ul>
+<div class="callout"><strong>Preparación de defensa:</strong> reservar el reinicio destructivo para un momento deliberado; verificar que los datos actuales sean descartables, limpiar volúmenes solo entonces y correr `seed_demo.py` una única vez. El informe no ejecutó `down -v`.</div>
+</section>
+
+<section class="section" id="demostracion">
+<div class="kicker">Presentación</div><h2>16. Guion de demostración y respuestas</h2>
+<table><thead><tr><th>Tiempo estimado</th><th>Acción</th><th>Qué explicar</th></tr></thead><tbody>
+<tr><td>0:00–0:45</td><td>Presentar arquitectura y `/health/ready`</td><td>Una API, tres responsabilidades de persistencia.</td></tr>
+<tr><td>0:45–2:00</td><td>Login estudiante, interés, recomendación e inscripción</td><td>Neo4j explica motivo; PostgreSQL registra matrícula.</td></tr>
+<tr><td>2:00–3:00</td><td>Descargar recurso y enviar entrega en equipo</td><td>MongoDB guarda metadata/entrega; binario se resuelve bajo `/uploads`.</td></tr>
+<tr><td>3:00–5:00</td><td>Profesor califica equipo, ajusta individuo y consulta red</td><td>SQL conserva nota por alumno; Neo4j muestra `COLABORO_CON` y evidencia.</td></tr>
+<tr><td>5:00–6:15</td><td>Administrador muestra temas, prerrequisitos y cuentas</td><td>Integridad relacional y relaciones de conocimiento.</td></tr>
+<tr><td>6:15–7:00</td><td>Cerrar con fallo parcial/Outbox si hay pregunta</td><td>Evento pendiente, recuperación automática, limitación sin 2PC.</td></tr>
+</tbody></table>
+<p class="small">El flujo automatizado del navegador tardó 26.8 segundos; ese dato no corresponde a exposición oral. Cronometrar el guion dos veces antes de presentar.</p>
+<h3>Preguntas frecuentes de defensa</h3>
+<h4>¿Qué base es fuente maestra para cada dato?</h4><p>PostgreSQL para identidad y hechos académicos; MongoDB para documentos y entregas variables; Neo4j para relaciones oficiales de afinidad, conocimiento, prerrequisito y colaboración. Las entidades SQL replicadas al grafo conservan su ID de origen.</p>
+<h4>¿Qué ocurre cuando Neo4j falla después de guardar el dato?</h4><p>El dato maestro no se pierde. Para cambios SQL, Outbox se persiste en la misma transacción PostgreSQL; las entregas Mongo tienen estado durable propio. La API intenta de inmediato y el worker vuelve a procesar pendientes.</p>
+<h4>¿Por qué un reintento no duplica una colaboración?</h4><p>Se utiliza `MERGE` con IDs estables, par de usuarios normalizado y `entrega_id` como evidencia única. Si el mismo evento se repite, la evidencia evita duplicar relación o contador.</p>
+<h4>¿Cómo se conserva la nota común con ajustes individuales?</h4><p>Hay una fila única de PostgreSQL por estudiante/actividad. Una transacción aplica la nota común al equipo; un ajuste posterior cambia únicamente la fila del estudiante seleccionado.</p>
+<h4>¿Por qué MongoDB no es una tabla relacional más?</h4><p>Las rúbricas, instrucciones, recursos y contenido de entrega tienen forma anidada y variable. Los identificadores que relacionan documentos con cursos/actividades/alumnos provienen de SQL; las reglas de elegibilidad se validan antes de guardar.</p>
+</section>
+
+<section class="section" id="fases">
+<div class="kicker">Proceso</div><h2>17. Trazabilidad de Fases 0–7</h2>
+<table><thead><tr><th>Fase</th><th>Trabajo resuelto</th><th>Artefacto principal / salida</th></tr></thead><tbody>
+<tr><td>0. Levantamiento</td><td>MVP, actores, colaboración, fuentes y criterios académicos definidos con lineamientos del profesor.</td><td>`Contexto/plan_trabajo_miraiacademy.md`; alcance confirmado.</td></tr>
+<tr><td>1. Conceptual</td><td>Fuentes, relaciones de Tema, coautoría y fallo parcial acordados.</td><td>`Contexto/modelo_conceptual_miraiacademy.md`; fase aprobada.</td></tr>
+<tr><td>2. Lógico/arquitectura</td><td>PostgreSQL; actividades y notas; Mongo documental; Neo4j Tema→Tema para prerrequisito.</td><td>`Contexto/diseno_logico_fase2_miraiacademy.md`.</td></tr>
+<tr><td>3. Físico</td><td>DDL, JSON Schema, constraints/índices, Compose y datos semilla.</td><td>`Implementacion/` y evidencia física.</td></tr>
+<tr><td>4. API e integración</td><td>Auth, cursos, recursos, actividades, entregas, notas, grafo, Outbox y worker.</td><td>`backend/`; smoke Fase 4 e incremento 2.</td></tr>
+<tr><td>5. UI/demo</td><td>Paneles por rol, source badges, responsive y walkthrough.</td><td>`frontend/`; browser smoke y capturas; formalmente aprobada/cerrada.</td></tr>
+<tr><td>6. Validación integral</td><td>Fallos parciales, negativos, flujos y medición local secuencial.</td><td>`Implementacion/evidencia/fase6_integral.txt`.</td></tr>
+<tr><td>7. Documentación/entrega</td><td>README raíz y manual local de instalación, seed, operación, limitaciones y demo.</td><td>Este informe PDF, `README.md`, `Implementacion/README.md`.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Estado:</strong> Fases 0–7 están completadas conforme al plan. El profesor confirmó previamente el cierre formal de Fase 5 y el desarrollo técnico; la ejecución de Fases 6–7 y sus límites quedan documentados en este informe y en el contexto del proyecto.</div>
+</section>
+
+<section class="section" id="referencias">
+<div class="kicker">Fuentes y anexos</div><h2>18. Referencias y artefactos de entrega</h2>
+<h3>Guía y decisiones del proyecto</h3>
+<ol class="ref"><li>Universidad Politécnica de Chiapas. <em>Guía de trabajo para estudiantes — Proyecto final: Diseño, desarrollo e integración de tres modelos de bases de datos.</em> Documento suministrado para este proyecto, 2026.</li><li>Lineamientos, decisiones y cierres del profesor comunicados por el usuario durante las Fases 0–7 de Mirai Academy.</li></ol>
+<h3>Artefactos fuente</h3>
+<table><thead><tr><th>Área</th><th>Archivo o carpeta</th></tr></thead><tbody>
+<tr><td>Plan y modelos</td><td>`Contexto/plan_trabajo_miraiacademy.md`; `Contexto/modelo_conceptual_miraiacademy.md`; `Contexto/diseno_logico_fase2_miraiacademy.md`.</td></tr>
+<tr><td>Esquemas</td><td>`Implementacion/postgresql/001_schema.sql`; `Implementacion/mongodb/001_collections.js`; `Implementacion/neo4j/001_constraints.cypher`.</td></tr>
+<tr><td>API/UI</td><td>`backend/app/`; `frontend/`; `docker-compose.yml`.</td></tr>
+<tr><td>Pruebas/evidencia</td><td>`Implementacion/evidencia/` (smokes, capturas, seed y reportes; credenciales demo excluidas del informe y del control de versiones).</td></tr>
+<tr><td>Instalación</td><td>`README.md`; `Implementacion/README.md`; `backend/README.md`; `.env.example`.</td></tr>
+</tbody></table>
+<h3>Conclusión</h3>
+<p>Mirai Academy entrega una sola aplicación donde cada paradigma de datos aporta una capacidad verificable. PostgreSQL asegura las transacciones académicas; MongoDB modela recursos y entregas variables; Neo4j facilita descubrir conexiones y explicar recomendaciones. La API integra los motores, la interfaz presenta los flujos por rol y la evidencia registra tanto los caminos exitosos como fallos recuperables y límites de operación.</p>
+<p class="small">Fin del informe. Las contraseñas locales, tokens y secretos de configuración no se incluyen en este documento.</p>
+</section>
+
+</body></html>

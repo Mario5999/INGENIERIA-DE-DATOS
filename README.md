@@ -6,6 +6,8 @@ Plataforma académica MVP con PostgreSQL, MongoDB y Neo4j, API FastAPI y una int
 
 Las Fases 0–7 están completadas según el plan de trabajo. El profesor aprobó formalmente la Fase 5 y el desarrollo técnico; la matriz de validación integral y sus límites están en [`Implementacion/evidencia/fase6_integral.txt`](Implementacion/evidencia/fase6_integral.txt). El recorrido de UI y las capturas están en `Implementacion/evidencia/fase5_browser_smoke.txt` y `Implementacion/evidencia/fase5_capturas/`.
 
+El informe consolidado para entrega está en [`Entregables/Informe_Final_MiraiAcademy.pdf`](Entregables/Informe_Final_MiraiAcademy.pdf). Su fuente HTML y el generador reproducible están en `Entregables/`.
+
 ## Inicio rápido en Windows
 
 Requisitos: Docker Desktop en ejecución, Python 3.12+, PowerShell y Node.js solo si se ejecutan los validadores del navegador.

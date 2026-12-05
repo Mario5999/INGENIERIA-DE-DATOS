@@ -231,3 +231,9 @@ Fases 0–4 aprobadas según las decisiones del profesor y sus evidencias de int
 - **Fase 7:** creado el README raíz como entrada de entrega y reescrito `Implementacion/README.md` como guía de arranque, API, datos, validación y limitaciones. `capturar_fase3.ps1` ahora prefiere `.env` local y usa `.env.example` solo si no existe.
 - El despliegue documentado es el entorno local de evaluación: bases en Compose, API local y `uploads/` en el host. No está endurecido para publicación pública; TLS, gestión externa de secretos, backups/restauración probados de `uploads/`, alertas y carga concurrente quedan como requisitos si se despliega públicamente.
 - El plan `Contexto/plan_trabajo_miraiacademy.md` registra Fases 6 y 7 completadas y el siguiente paso de preparación de defensa. Los únicos pendientes son operativos: ensayar oralmente dos veces y preparar deliberadamente una demo limpia; `down -v` es destructivo y no se ejecutó.
+
+### Informe PDF final (2026-12-04)
+
+- Generado `Entregables/Informe_Final_MiraiAcademy.pdf`, 23 páginas incluyendo portada, siguiendo los ocho entregables de la guía institucional. Integra diagramas, modelos de datos, rutas API, evidencia de pruebas, capturas, operación, límites y preguntas de defensa.
+- Fuente de informe: `Entregables/informe_final_miraiacademy.html`; regeneración: `Entregables/generar_pdf_final.py` con renderer `Entregables/print_html_cdp.mjs`.
+- La portada PDF indicada por el usuario no apareció en la carpeta al momento de generar, aunque se habían leído sus datos; se usó una portada equivalente con la información recuperada. El generador está preparado para priorizar el PDF original si se restaura en la ruta indicada.
